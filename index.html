@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ระบบตรวจเพดานปากแมว</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f7fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #4f46e5;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #333;
+    }
+    .upload-box {
+      border: 2px dashed #ccc;
+      padding: 20px;
+      text-align: center;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    input[type="file"] {
+      margin-top: 10px;
+    }
+    img {
+      max-width: 100%;
+      margin-top: 15px;
+      border-radius: 10px;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #eef2ff;
+      border-left: 5px solid #4f46e5;
+      border-radius: 8px;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      color: #666;
+    }
+    button {
+      background-color: #4f46e5;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #4338ca;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ระบบตรวจเพดานปากของแมว</h1>
+  <p>โครงงานนักเรียนชั้นมัธยมศึกษาปีที่ 5</p>
+</header>
+
+<div class="container">
+  <h2>อัปโหลดภาพเพดานปากแมว</h2>
+  <p>ระบบนี้แบ่งผลการประเมินออกเป็น 4 กลุ่มเท่านั้น ได้แก่ ปกติ, อักเสบ, ซีด และ เหลือง</p>
+  <p style="color:red; font-weight:bold;">* ข้อจำกัดในการใช้งาน: เว็บไซต์นี้สามารถแสดงผลการประเมินได้เฉพาะ 4 กลุ่มเท่านั้น คือ<br>
+  1️⃣ ปกติ (สีชมพูอ่อน)<br>
+  2️⃣ อักเสบ (สีแดงจัด)<br>
+  3️⃣ ซีด (เสี่ยงภาวะโลหิตจาง)<br>
+  4️⃣ เหลือง (เสี่ยงโรคตับ)<br>
+  ไม่สามารถใช้วินิจฉัยโรคอื่น ๆ นอกเหนือจากนี้ได้</p>
+  <div class="upload-box">
+    <p>กรุณาเลือกภาพถ่ายเพดานปากของแมว</p>
+    <input type="file" accept="image/*" onchange="previewImage(event)">
+    <img id="preview" alt="ตัวอย่างภาพจะปรากฏที่นี่">
+  </div>
+
+  <button onclick="analyzeImage()">วิเคราะห์ภาพ</button>
+
+  <div class="result" id="result" style="display:none;">
+    <h3>ผลการประเมินเบื้องต้น</h3>
+    <p id="diagnosis"></p>
+    <p><strong>หมายเหตุ:</strong> ผลลัพธ์นี้เป็นเพียงการประเมินเบื้องต้น ไม่สามารถใช้แทนการวินิจฉัยของสัตวแพทย์ได้</p>
+  </div>
+</div>
+
+<footer>
+  © โครงงานวิทยาศาสตร์และเทคโนโลยี | ระดับมัธยมศึกษาตอนปลาย
+</footer>
+
+<script>
+  function previewImage(event) {
+    const preview = document.getElementById('preview');
+    preview.src = URL.createObjectURL(event.target.files[0]);
+  }
+
+  function analyzeImage() {
+    const resultBox = document.getElementById('result');
+    const diagnosis = document.getElementById('diagnosis');
+
+    // ตัวอย่างการประเมินแบบจำลอง (Mock Result)
+    const conditions = [
+      '🟢 ปกติ (สีชมพูอ่อน)',
+      '🔴 อักเสบ (สีแดงจัด)',
+      '⚪ ซีด (เสี่ยงภาวะโลหิตจาง)',
+      '🟡 เหลือง (เสี่ยงโรคตับ)'
+    ];
+
+    const randomResult = conditions[Math.floor(Math.random() * conditions.length)];
+
+    diagnosis.textContent = randomResult;
+    resultBox.style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
